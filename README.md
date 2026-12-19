@@ -1,20 +1,25 @@
 # ATM System
 
-**v1.0.0 · First release · C++ console application for Windows**
+**v1.0.1 · Six demo accounts · C++ console application for Windows**
 
-Simulate an ATM session with a fictional account. Sign in, deposit funds, make withdrawals and check how the balance changes between sessions.
+Simulate an ATM session with any of six fictional accounts. Sign in, deposit funds, make withdrawals and check how the balance changes between sessions.
 
-[Download for Windows x64](https://github.com/Jafar-AlMufaraji/ATM-System/releases/download/v1.0.0/ATM-System-v1.0.0-win-x64.zip) · [Release notes](https://github.com/Jafar-AlMufaraji/ATM-System/releases/tag/v1.0.0) · [Source](cpp/ATM%20system.cpp)
+[Download for Windows x64](https://github.com/Jafar-AlMufaraji/ATM-System/releases/download/v1.0.1/ATM-System-v1.0.1-win-x64.zip) · [Release notes](https://github.com/Jafar-AlMufaraji/ATM-System/releases/tag/v1.0.1) · [Source](cpp/ATM%20system.cpp)
 
 ## Try the demo
 
-Extract the entire ZIP to a writable folder and double-click **ATM-System.exe**. Keep **Clients.txt** beside it. The unsigned executable includes the C++ runtime.
+Extract the entire ZIP to a new writable folder to keep any previous balances intact and double-click **ATM-System.exe**. Keep **Clients.txt** beside it. The unsigned executable includes the C++ runtime.
 
-| Account number | PIN | Starting balance |
-| --- | --- | ---: |
-| `DEMO01` | `1234` | 1,000 |
+| Account number | Name | PIN | Starting balance |
+| --- | --- | --- | ---: |
+| DEMO01 | Demo Client | 1234 | 1000 |
+| DEMO02 | Sara Ali | 4826 | 2500 |
+| DEMO03 | Omar Sami | 7351 | 750 |
+| DEMO04 | Noor Hassan | 2964 | 5200 |
+| DEMO05 | Zaid Karim | 8517 | 12500 |
+| DEMO06 | Lina Abbas | 6439 | 350 |
 
-### Example session
+### Example session with DEMO01
 
 | Step | Menu choice | Input | Expected balance |
 | --- | --- | --- | ---: |
