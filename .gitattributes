@@ -3,3 +3,7 @@
 cpp/*.cpp -text
 cpp/*.slnx -text
 cpp/*.vcxproj* -text
+
+# Identify both ATM editions in GitHub language statistics.
+csharp/**/*.cs linguist-language=C# linguist-detectable
+cpp/**/*.cpp linguist-language=C++ linguist-detectable
