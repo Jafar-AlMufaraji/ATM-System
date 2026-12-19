@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="680" viewBox="0 0 1080 680">
+<defs><linearGradient id="g" x2="1" y2=".55"><stop stop-color="#f7d178"/><stop offset=".28" stop-color="#ffe8a8"/><stop offset=".57" stop-color="#edbd58"/><stop offset=".8" stop-color="#ffdf88"/><stop offset="1" stop-color="#d6a041"/></linearGradient><clipPath id="clip"><rect width="460" height="252" rx="24"/></clipPath></defs>
+<rect width="1080" height="680" rx="28" fill="#081329"/>
+<g font-family="Segoe UI, sans-serif" fill="#ffffff">
+<g transform="translate(60 60) scale(2)" fill="#f5cd75"><path d="M0 10L17 0L34 10V12H0Z M4 15H8V26H4Z M15 15H19V26H15Z M26 15H30V26H26Z M0 29H34V32H0Z"/></g>
+<text x="148" y="115" font-size="66" font-weight="700">ATM System</text><text x="1020" y="107" font-size="20" fill="#b9c3de" text-anchor="end">ATM SYSTEM   /   VISUAL IDENTITY</text>
+<g transform="translate(60 196)" fill="#081329" clip-path="url(#clip)"><rect width="460" height="252" fill="url(#g)"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.2823529411764706" d="M95 284 C390 160 180 75 500 20"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.2901960784313726" d="M100 284 C392 163 185 72 500 24"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.2980392156862745" d="M105 284 C394 166 190 69 500 28"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.3058823529411765" d="M110 284 C396 169 195 66 500 32"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.3137254901960784" d="M115 284 C398 172 200 63 500 36"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.3215686274509804" d="M120 284 C400 175 205 60 500 40"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.32941176470588235" d="M125 284 C402 178 210 57 500 44"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.33725490196078434" d="M130 284 C404 181 215 54 500 48"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.34509803921568627" d="M135 284 C406 184 220 51 500 52"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.35294117647058826" d="M140 284 C408 187 225 48 500 56"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.3607843137254902" d="M145 284 C410 190 230 45 500 60"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.3686274509803922" d="M150 284 C412 193 235 42 500 64"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.3764705882352941" d="M155 284 C414 196 240 39 500 68"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.3843137254901961" d="M160 284 C416 199 245 36 500 72"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.39215686274509803" d="M165 284 C418 202 250 33 500 76"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.4" d="M170 284 C420 205 255 30 500 80"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.40784313725490196" d="M175 284 C422 208 260 27 500 84"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.41568627450980394" d="M180 284 C424 211 265 24 500 88"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.4235294117647059" d="M185 284 C426 214 270 21 500 92"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.43137254901960786" d="M190 284 C428 217 275 18 500 96"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.4392156862745098" d="M195 284 C430 220 280 15 500 100"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.4470588235294118" d="M200 284 C432 223 285 12 500 104"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.4549019607843137" d="M205 284 C434 226 290 9 500 108"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.4627450980392157" d="M210 284 C436 229 295 6 500 112"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.47058823529411764" d="M215 284 C438 232 300 3 500 116"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.47843137254901963" d="M220 284 C440 235 305 0 500 120"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.48627450980392156" d="M225 284 C442 238 310 -3 500 124"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.49411764705882355" d="M230 284 C444 241 315 -6 500 128"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5019607843137255" d="M235 284 C446 244 320 -9 500 132"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5098039215686274" d="M240 284 C448 247 325 -12 500 136"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5176470588235295" d="M245 284 C450 250 330 -15 500 140"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5254901960784314" d="M250 284 C452 253 335 -18 500 144"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5333333333333333" d="M255 284 C454 256 340 -21 500 148"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5411764705882353" d="M260 284 C456 259 345 -24 500 152"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5490196078431373" d="M265 284 C458 262 350 -27 500 156"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5568627450980392" d="M270 284 C460 265 355 -30 500 160"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5647058823529412" d="M275 284 C462 268 360 -33 500 164"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5725490196078431" d="M280 284 C464 271 365 -36 500 168"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5803921568627451" d="M285 284 C466 274 370 -39 500 172"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.5882352941176471" d="M290 284 C468 277 375 -42 500 176"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.596078431372549" d="M295 284 C470 280 380 -45 500 180"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6039215686274509" d="M300 284 C472 283 385 -48 500 184"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.611764705882353" d="M305 284 C474 286 390 -51 500 188"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6196078431372549" d="M310 284 C476 289 395 -54 500 192"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6274509803921569" d="M315 284 C478 292 400 -57 500 196"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6352941176470588" d="M320 284 C480 295 405 -60 500 200"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6431372549019608" d="M325 284 C482 298 410 -63 500 204"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6509803921568628" d="M330 284 C484 301 415 -66 500 208"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6588235294117647" d="M335 284 C486 304 420 -69 500 212"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6666666666666666" d="M340 284 C488 307 425 -72 500 216"/>
+<path fill="none" stroke="#794418" stroke-opacity="0.6745098039215687" d="M345 284 C490 310 430 -75 500 220"/>
+<path transform="translate(26 24) scale(.68)" fill="#081329" d="M0 10L17 0L34 10V12H0Z M4 15H8V26H4Z M15 15H19V26H15Z M26 15H30V26H26Z M0 29H34V32H0Z"/>
+<text x="58" y="42" font-size="18" font-weight="700">ATM System</text><text x="368" y="40" font-size="14">D E B I T</text>
+<rect x="27" y="79" width="50" height="36" rx="8" fill="#ffedbc"/><path d="M27 96H77M42 79V115M62 79V115" stroke="#ac894e"/>
+<text x="26" y="160" font-size="26" letter-spacing="3">••••  ••••  ••••  0001</text><text x="26" y="220" font-size="17">ADAM KAREEM</text>
+<circle cx="393" cy="214" r="17" fill="#4238ae" opacity=".9"/><circle cx="414" cy="214" r="17" fill="#081329" opacity=".85"/></g>
+<g transform="translate(595 210)"><text y="15" font-size="16" fill="#f5cd75">SEGOE UI  /  TYPE SCALE</text><text y="84" font-size="40" font-weight="700">Welcome back</text><text y="141" font-size="26" font-weight="700">Available balance</text><text y="185" font-size="18" fill="#b9c3de">Select an account to continue.</text></g>
+<g transform="translate(60 514)"><rect width="176" height="64" rx="12" fill="#152343"/><text y="94" font-size="17">#152343</text></g><g transform="translate(256 514)"><rect width="176" height="64" rx="12" fill="#f5cd75"/><text y="94" font-size="17">#f5cd75</text></g><g transform="translate(452 514)"><rect width="176" height="64" rx="12" fill="#4238ae"/><text y="94" font-size="17">#4238ae</text></g><g transform="translate(648 514)"><rect width="176" height="64" rx="12" fill="#f4f5ff"/><text y="94" font-size="17">#f4f5ff</text></g><g transform="translate(844 514)"><rect width="176" height="64" rx="12" fill="#b9c3de"/><text y="94" font-size="17">#b9c3de</text></g></g></svg>

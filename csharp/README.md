@@ -1,0 +1,35 @@
+# ATM System
+
+A Windows Forms desktop simulation. Use fictional data only. The demo PIN button reveals the selected account's PIN. This prototype does not implement production authentication or encryption.
+
+## Run
+
+Open ATM-System.slnx in Visual Studio Community 2026 with the .NET desktop workload. Press F5. The app targets .NET 11 and uses Microsoft.Data.Sqlite.Core and SQLitePCLRaw.bundle_e_sqlite3.
+
+Select a card with the arrows, enter its PIN and press Enter. The first account is DEMO01 with PIN 1234. Deposit amounts allow two decimal places. Cash withdrawals use multiples of $5. Review each transaction before confirming. Click one of the three latest entries to reopen its receipt. Escape cancels an operation or signs out from the account screen.
+
+SQLite stores cents and receipts in %LOCALAPPDATA%\ATM System\demo.db. Existing installs retain their original data folder. The six starting balances are independent of the C++ text file. Demo currency is USD.
+
+## Visual identity
+
+The gold bank emblem uses three pillars. The card features a wave of fine lines, drawn in code. Segoe UI is the interface typeface.
+
+| Role | Dark | Light |
+| --- | --- | --- |
+| Background | #081329 | #f4f5ff |
+| Surface | #152343 | #FFFFFF |
+| Primary action | #F5CD75 | #F5CD75 |
+| Number keys | #FFDF94 | #FFDF94 |
+| Indigo | #322F76 | #4238AE |
+| Primary text | #ffffff | #081329 |
+
+The keyboard and balance panel stack when the client width falls below 1.09 times the height. Buttons are WinForms controls. Layout and drawing are implemented in Shell.cs and Art.cs.
+
+## Verification
+
+From this directory, run the following commands in a Windows desktop session. The checks use an in-memory database.
+
+~~~powershell
+dotnet build ATM-System.slnx -c Release
+dotnet "ATMSystem/bin/Release/net11.0-windows/ATM System.dll" --check "$PWD/previews"
+~~~
