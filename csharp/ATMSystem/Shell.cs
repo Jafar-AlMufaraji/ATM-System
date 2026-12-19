@@ -70,7 +70,7 @@ internal sealed class Shell : Form
         }
         catch (Microsoft.Data.Sqlite.SqliteException)
         {
-            MessageBox.Show(this, "Could not access your local demo data. Check the data folder and try again.", "ATM System");
+            MessageBox.Show(this, "Could not access your local account data. Check the data folder and try again.", "ATM System");
         }
         finally { busy = false; }
     }
@@ -157,17 +157,16 @@ internal sealed class Shell : Form
         g.SmoothingMode = SmoothingMode.AntiAlias; g.TranslateTransform(ox, oy); g.ScaleTransform(scale, scale);
         SuspendLayout(); index = 0;
         g.Mark(40, 30, 1, dark ? Gold : C(0xab791e)); g.Txt("ATM System", 84, 46, 170, 27, ink, true);
-        if (!compact) g.Txt("DEMO", 265, 47, 85, 14, accent, true);
         Button(dark ? "Light mode" : "Dark mode", w - 302, 21, 135, 50, () => dark = !dark, 0, 15);
-        Button(page == Page.Login ? "Demo PIN" : "Sign out", w - 158, 21, 120, 50, () =>
+        Button(page == Page.Login ? "Show PIN" : "Sign out", w - 158, 21, 120, 50, () =>
         {
-            if (page == Page.Login) notice = "Demo PIN   " + Ledger.People[owner].Pin;
+            if (page == Page.Login) notice = "PIN   " + Ledger.People[owner].Pin;
             else { receipt = null; hidden = false; Go(Page.Login); }
         }, 2, 15);
         using var pen = new Pen(line, 1);
         using var trim = new Pen(Gold, 2); g.DrawLine(trim, 40, 91, w - 40, 91);
         float left = compact ? 50 : 54, right = compact ? 50 : 586, top = compact ? 464 : 135;
-        string id = "DEMO0" + (owner + 1);
+        string id = "10000" + (owner + 1);
         if (page is Page.Review or Page.Receipt)
         {
             DrawSlip(g, w, h, compact, id);
@@ -177,7 +176,7 @@ internal sealed class Shell : Form
             bool login = page == Page.Login, home = page == Page.Home;
             float cy = compact ? 170 : 242;
             g.Txt(login ? "Welcome back" : home ? "Hello, " + Ledger.People[owner].Name.Split(' ')[0] : page == Page.Deposit ? "Deposit" : "Withdraw", left - 2, compact ? 131 : 156, 460, compact ? 32 : 40, ink, true);
-            if (!compact) g.Txt(login ? "Choose your demo account to get started." : home ? "Your account at a glance." : "Review the amount before confirming.", left, 205, 460, 18, sub);
+            if (!compact) g.Txt(login ? "Choose your account to get started." : home ? "Your account at a glance." : "Review the amount before confirming.", left, 205, 460, 18, sub);
             g.Card(left, cy, 460, owner, login ? null : bank.Balance(owner), hidden);
             float buttons = cy + 273;
             if (login)
@@ -185,7 +184,7 @@ internal sealed class Shell : Form
                 Button("‹", left, buttons, 63, 57, () => SelectOwner(-1), 0, 28, "Previous account");
                 g.Txt(id + "    /    " + Ledger.People[owner].Name, left + 70, buttons + 28, 320, 18, ink, true, 1);
                 Button("›", left + 397, buttons, 63, 57, () => SelectOwner(1), 0, 28, "Next account");
-                if (!compact) g.Txt("Use the arrows to switch demo accounts", left, 597, 460, 15, sub, false, 1);
+                if (!compact) g.Txt("Use the arrows to switch accounts", left, 597, 460, 15, sub, false, 1);
             }
             else
             {
@@ -199,7 +198,7 @@ internal sealed class Shell : Form
             {
                 g.DrawLine(pen, 550, 142, 550, 643);
                 g.DrawLine(pen, 40, 680, w - 40, 680);
-                g.Txt("ATM System   /   Demo environment", 42, 706, 400, 14, sub, true);
+                g.Txt("ATM System   /   Local session", 42, 706, 400, 14, sub, true);
                 g.Txt("Fictional funds   •   Stored on this device", w - 460, 706, 420, 14, sub, false, 2);
             }
         }
@@ -225,7 +224,7 @@ internal sealed class Shell : Form
         }
         else g.Txt("$ " + (input.Length == 0 ? "0" : input), x + 18, display + 35 * k, 423, 31, ink, true, 2);
         var hint = login ? "Use the keypad or your keyboard." : withdraw ? "Select a preset or enter a multiple of $5." : "Enter up to two decimal places.";
-        g.Txt(notice == "" ? hint : notice, x, y + 139 * k, 460, 16, notice == "" ? sub : notice.StartsWith("Demo") ? accent : dark ? C(0xff9996) : C(0xad2333), true, 1);
+        g.Txt(notice == "" ? hint : notice, x, y + 139 * k, 460, 16, notice == "" ? sub : notice.StartsWith("PIN") ? accent : dark ? C(0xff9996) : C(0xad2333), true, 1);
         float start = y + 162 * k;
         if (withdraw)
         {

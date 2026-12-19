@@ -1,14 +1,14 @@
 # ATM System
 
-A Windows Forms desktop simulation. Use fictional data only. The demo PIN button reveals the selected account's PIN. This prototype does not implement production authentication or encryption.
+A Windows Forms desktop simulation. Use fictional data only. The Show PIN button reveals the selected account's PIN. This prototype does not implement production authentication or encryption.
 
 ## Run
 
 Open ATM-System.slnx in Visual Studio Community 2026 with the .NET desktop workload. Press F5. The app targets .NET 11 and uses Microsoft.Data.Sqlite.Core and SQLitePCLRaw.bundle_e_sqlite3.
 
-Select a card with the arrows, enter its PIN and press Enter. The first account is DEMO01 with PIN 1234. Deposit amounts allow two decimal places. Cash withdrawals use multiples of $5. Review each transaction before confirming. Click one of the three latest entries to reopen its receipt. Escape cancels an operation or signs out from the account screen.
+Select a card with the arrows, enter its PIN and press Enter. The first account is 100001 with PIN 1234. Deposit amounts allow two decimal places. Cash withdrawals use multiples of $5. Review each transaction before confirming. Click one of the three latest entries to reopen its receipt. Escape cancels an operation or signs out from the account screen.
 
-SQLite stores cents and receipts in %LOCALAPPDATA%\ATM System\demo.db. Existing installs retain their original data folder. The six starting balances are independent of the C++ text file. Demo currency is USD.
+SQLite stores cents and receipts in %LOCALAPPDATA%\ATM System\accounts.db. Existing installs retain their original data folder. The six starting balances are independent of the C++ text file. Account currency is USD.
 
 ## Visual identity
 

@@ -45,16 +45,16 @@ void PrepareAccounts()
         throw runtime_error("Cannot create Clients.txt. Move the EXE to a writable folder.");
     }
 
-    static constexpr char demo[] =
-        "DEMO01#//#1234#//#Demo Client#//#0000000000#//#1000\n"
-        "DEMO02#//#4826#//#Sara Ali#//#2025550102#//#2500\n"
-        "DEMO03#//#7351#//#Omar Sami#//#2025550103#//#750\n"
-        "DEMO04#//#2964#//#Noor Hassan#//#2025550104#//#5200\n"
-        "DEMO05#//#8517#//#Zaid Karim#//#2025550105#//#12500\n"
-        "DEMO06#//#6439#//#Lina Abbas#//#2025550106#//#350\n";
+    static constexpr char initialAccounts[] =
+        "100001#//#1234#//#Adam Kareem#//#0000000000#//#1000\n"
+        "100002#//#4826#//#Sara Ali#//#2025550102#//#2500\n"
+        "100003#//#7351#//#Omar Sami#//#2025550103#//#750\n"
+        "100004#//#2964#//#Noor Hassan#//#2025550104#//#5200\n"
+        "100005#//#8517#//#Zaid Karim#//#2025550105#//#12500\n"
+        "100006#//#6439#//#Lina Abbas#//#2025550106#//#350\n";
     DWORD written = 0;
-    const bool ok = WriteFile(file, demo, sizeof(demo) - 1, &written, nullptr)
-                    && written == sizeof(demo) - 1;
+    const bool ok = WriteFile(file, initialAccounts, sizeof(initialAccounts) - 1, &written, nullptr)
+                    && written == sizeof(initialAccounts) - 1;
     CloseHandle(file);
     if (!ok)
         throw runtime_error("Could not initialize Clients.txt.");
@@ -110,6 +110,19 @@ sClient ConvertLinetoRecord(string Line, string Seperator = "#//#")
     Client.PinCode = vClientData[1];
     Client.Name = vClientData[2];
     Client.Phone = vClientData[3];
+    // Recognize the six original account records without changing their balances.
+    const auto& id = Client.AccountNumber;
+    if (id.size() == 6 && id.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ") == 4
+        && id[4] == '0' && id[5] >= '1' && id[5] <= '6')
+    {
+        const int index = id[5] - '1';
+        const string phone = index == 0 ? "0000000000" : "202555010" + to_string(index + 1);
+        if (Client.Phone == phone)
+        {
+            Client.AccountNumber = to_string(100001 + index);
+            if (index == 0) Client.Name = "Adam Kareem";
+        }
+    }
     Client.AccountBalance = stod(vClientData[4]);//cast string to double
 
 
@@ -503,13 +516,11 @@ void Login()
 
         if (LoginFaild)
         {
-            cout << "Invalid account number or PIN. Example account: DEMO01\n";
+            cout << "Invalid account number or PIN. Example account: 100001\n";
         }
 
-        cout << "Enter Account Number (e.g. DEMO01)? ";
+        cout << "Enter Account Number (e.g. 100001)? ";
         if (!(cin >> AccountNumber)) return;
-        if (AccountNumber.rfind("demo", 0) == 0)
-            AccountNumber.replace(0, 4, "DEMO");
 
         cout << "Enter Pin? ";
         if (!(cin >> PinCode)) return;
