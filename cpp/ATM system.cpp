@@ -1,3 +1,7 @@
+#define NOMINMAX
+#include <windows.h>
+#include <filesystem>
+#include <stdexcept>
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -20,7 +24,41 @@ enum enMainMenueOptions {
     eCheckBalance = 4, eExit = 5
 };
 
-const string ClientsFileName = "Clients.txt";
+namespace fs = std::filesystem;
+fs::path ClientsFileName;
+
+void PrepareAccounts()
+{
+    wchar_t exe[32768];
+    const DWORD length = GetModuleFileNameW(nullptr, exe, 32768);
+    if (!length || length >= 32768)
+        throw runtime_error("Cannot locate the application folder.");
+
+    ClientsFileName = fs::path(exe).parent_path() / L"Clients.txt";
+    // CREATE_NEW never replaces an existing balance file.
+    HANDLE file = CreateFileW(ClientsFileName.c_str(), GENERIC_WRITE, 0, nullptr,
+                              CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE)
+    {
+        if (GetLastError() == ERROR_FILE_EXISTS)
+            return;
+        throw runtime_error("Cannot create Clients.txt. Move the EXE to a writable folder.");
+    }
+
+    static constexpr char demo[] =
+        "DEMO01#//#1234#//#Demo Client#//#0000000000#//#1000\n"
+        "DEMO02#//#4826#//#Sara Ali#//#2025550102#//#2500\n"
+        "DEMO03#//#7351#//#Omar Sami#//#2025550103#//#750\n"
+        "DEMO04#//#2964#//#Noor Hassan#//#2025550104#//#5200\n"
+        "DEMO05#//#8517#//#Zaid Karim#//#2025550105#//#12500\n"
+        "DEMO06#//#6439#//#Lina Abbas#//#2025550106#//#350\n";
+    DWORD written = 0;
+    const bool ok = WriteFile(file, demo, sizeof(demo) - 1, &written, nullptr)
+                    && written == sizeof(demo) - 1;
+    CloseHandle(file);
+    if (!ok)
+        throw runtime_error("Could not initialize Clients.txt.");
+}
 sClient CurrentClient;
 
 void ShowMainMenue();
@@ -34,7 +72,7 @@ vector<string> SplitString(string S1, string Delim)
 
     vector<string> vString;
 
-    short pos = 0;
+    size_t pos = 0;
     string sWord; // define a string variable  
 
     // use find() function to get the position of the delimiters  
@@ -66,6 +104,8 @@ sClient ConvertLinetoRecord(string Line, string Seperator = "#//#")
 
     vClientData = SplitString(Line, Seperator);
 
+    if (vClientData.size() != 5)
+        throw runtime_error("Invalid record in Clients.txt.");
     Client.AccountNumber = vClientData[0];
     Client.PinCode = vClientData[1];
     Client.Name = vClientData[2];
@@ -92,7 +132,7 @@ string ConvertRecordToLine(sClient Client, string Seperator = "#//#")
 
 }
 
-vector <sClient> LoadCleintsDataFromFile(string FileName)
+vector <sClient> LoadCleintsDataFromFile(const fs::path& FileName)
 {
 
     vector <sClient> vClients;
@@ -109,6 +149,8 @@ vector <sClient> LoadCleintsDataFromFile(string FileName)
         while (getline(MyFile, Line))
         {
 
+            if (Line.empty()) continue;
+            if (Line.rfind("\xEF\xBB\xBF", 0) == 0) Line.erase(0, 3);
             Client = ConvertLinetoRecord(Line);
 
             vClients.push_back(Client);
@@ -118,8 +160,8 @@ vector <sClient> LoadCleintsDataFromFile(string FileName)
 
     }
 
+    if (vClients.empty()) throw runtime_error("Cannot read accounts from Clients.txt.");
     return vClients;
-
 }
 
 bool FindClientByAccountNumberAndPinCode(string AccountNumber, string PinCode, sClient& Client)
@@ -141,7 +183,7 @@ bool FindClientByAccountNumberAndPinCode(string AccountNumber, string PinCode, s
 
 }
 
-vector <sClient> SaveCleintsDataToFile(string FileName, vector <sClient> vClients)
+vector <sClient> SaveCleintsDataToFile(const fs::path& FileName, vector <sClient> vClients)
 {
 
     fstream MyFile;
@@ -196,9 +238,8 @@ bool DepositBalanceToClientByAccountNumber(string AccountNumber, double Amount, 
         }
 
 
-        return false;
-    }
-
+        }
+    return false;
 }
 
 short ReadQuickWithdrawOption()
@@ -251,14 +292,14 @@ void PerfromQuickWithdrawOption(short QuickWithDrawOption)
     {
         cout << "\nThe amount exceeds your balance, make another choice.\n";
         cout << "Press Anykey to continue...";
-        system("pause>0");
+        system("pause>nul");
         ShowQuickWithdrawScreen();
         return;
     }
 
     vector <sClient> vClients = LoadCleintsDataFromFile(ClientsFileName);
-    DepositBalanceToClientByAccountNumber(CurrentClient.AccountNumber, WithDrawBalance * -1, vClients);
-    CurrentClient.AccountBalance -= WithDrawBalance;
+    if (DepositBalanceToClientByAccountNumber(CurrentClient.AccountNumber, WithDrawBalance * -1, vClients))
+        CurrentClient.AccountBalance -= WithDrawBalance;
 
 
 }
@@ -283,8 +324,8 @@ void PerfromDepositOption()
     double DepositAmount = ReadDepositAmount();
 
     vector <sClient> vClients = LoadCleintsDataFromFile(ClientsFileName);
-    DepositBalanceToClientByAccountNumber(CurrentClient.AccountNumber, DepositAmount, vClients);
-    CurrentClient.AccountBalance += DepositAmount;
+    if (DepositBalanceToClientByAccountNumber(CurrentClient.AccountNumber, DepositAmount, vClients))
+        CurrentClient.AccountBalance += DepositAmount;
 }
 
 void ShowDepositScreen()
@@ -331,14 +372,14 @@ void PerfromNormalWithdrawOption()
     {
         cout << "\nThe amount exceeds your balance, make another choice.\n";
         cout << "Press Anykey to continue...";
-        system("pause>0");
+        system("pause>nul");
         ShowNormalWithDrawScreen();
         return;
     }
 
     vector <sClient> vClients = LoadCleintsDataFromFile(ClientsFileName);
-    DepositBalanceToClientByAccountNumber(CurrentClient.AccountNumber, WithDrawBalance * -1, vClients);
-    CurrentClient.AccountBalance -= WithDrawBalance;
+    if (DepositBalanceToClientByAccountNumber(CurrentClient.AccountNumber, WithDrawBalance * -1, vClients))
+        CurrentClient.AccountBalance -= WithDrawBalance;
 
 
 }
@@ -372,7 +413,7 @@ void ShowQuickWithdrawScreen()
 void GoBackToMainMenue()
 {
     cout << "\n\nPress any key to go back to Main Menue...";
-    system("pause>0");
+    system("pause>nul");
     ShowMainMenue();
 }
 
@@ -462,14 +503,16 @@ void Login()
 
         if (LoginFaild)
         {
-            cout << "Invlaid Account Number/PinCode!\n";
+            cout << "Invalid account number or PIN. Example account: DEMO01\n";
         }
 
-        cout << "Enter Account Number? ";
-        cin >> AccountNumber;
+        cout << "Enter Account Number (e.g. DEMO01)? ";
+        if (!(cin >> AccountNumber)) return;
+        if (AccountNumber.rfind("demo", 0) == 0)
+            AccountNumber.replace(0, 4, "DEMO");
 
         cout << "Enter Pin? ";
-        cin >> PinCode;
+        if (!(cin >> PinCode)) return;
         LoginFaild = !LoadClientInfo(AccountNumber, PinCode);
 
     } while (LoginFaild);
@@ -479,10 +522,19 @@ void Login()
 }
 
 int main()
-
 {
-    Login();
-
-    system("pause>0");
+    try
+    {
+        PrepareAccounts();
+        Login();
+    }
+    catch (const exception& error)
+    {
+        cerr << "Account file error: " << error.what()
+             << "\nCheck Clients.txt beside the EXE or try a fresh folder.\n";
+        system("pause>nul");
+        return 1;
+    }
+    system("pause>nul");
     return 0;
 }
