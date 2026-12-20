@@ -4,11 +4,11 @@ A Windows Forms desktop simulation. Use fictional data only. The Show PIN button
 
 ## Run
 
-Open ATM-System.slnx in Visual Studio Community 2026 with the .NET desktop workload. Press F5. The app targets .NET 11 and uses Microsoft.Data.Sqlite.Core and SQLitePCLRaw.bundle_e_sqlite3.
+Open ATM-System.slnx in Visual Studio Community 2026 with the .NET desktop workload. Press F5. The app targets .NET 11 and uses Microsoft.Data.SqlClient.
 
 Select a card with the arrows, enter its PIN and press Enter. The first account is 100001 with PIN 1234. Deposit amounts allow two decimal places. Cash withdrawals use multiples of $5. Review each transaction before confirming. Click one of the three latest entries to reopen its receipt. Escape cancels an operation or signs out from the account screen.
 
-SQLite stores cents and receipts in %LOCALAPPDATA%\ATM System\accounts.db. Existing installs retain their original data folder. The six starting balances are independent of the C++ text file. Account currency is USD.
+Start SQL Server before launching. Windows authentication targets the default local instance (.) or the instance specified by ATM_SYSTEM_SERVER. First launch creates ATMSystemV2, dbo.Accounts and dbo.Entries with the current Windows permissions. Balances use integer cents. Each balance update and receipt insert share one transaction. See the [setup and upgrade instructions](../README.md#run-the-sql-server-edition). The six starting balances are independent of the C++ text file. Account currency is USD.
 
 ## Visual identity
 
@@ -27,7 +27,7 @@ The keyboard and balance panel stack when the client width falls below 1.09 time
 
 ## Verification
 
-From this directory, run the following commands in a Windows desktop session. The checks use an in-memory database.
+From this directory, run the following commands in a Windows desktop session. The checks use connection-local temporary tables in SQL Server tempdb and leave ATMSystemV2 untouched.
 
 ~~~powershell
 dotnet build ATM-System.slnx -c Release

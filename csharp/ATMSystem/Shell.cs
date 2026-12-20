@@ -68,9 +68,9 @@ internal sealed class Shell : Form
             }
             Render();
         }
-        catch (Microsoft.Data.Sqlite.SqliteException)
+        catch (Microsoft.Data.SqlClient.SqlException)
         {
-            MessageBox.Show(this, "Could not access your local account data. Check the data folder and try again.", "ATM System");
+            MessageBox.Show(this, "Check your SQL Server connection and verify the balance before retrying.", "ATM System");
         }
         finally { busy = false; }
     }
@@ -198,8 +198,8 @@ internal sealed class Shell : Form
             {
                 g.DrawLine(pen, 550, 142, 550, 643);
                 g.DrawLine(pen, 40, 680, w - 40, 680);
-                g.Txt("ATM System   /   Local session", 42, 706, 400, 14, sub, true);
-                g.Txt("Fictional funds   •   Stored on this device", w - 460, 706, 420, 14, sub, false, 2);
+                g.Txt("ATM System   /   Windows session", 42, 706, 400, 14, sub, true);
+                g.Txt("Fictional funds   •   SQL Server", w - 460, 706, 420, 14, sub, false, 2);
             }
         }
         for (int i = index; i < tiles.Count; i++) tiles[i].Visible = false;
